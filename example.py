@@ -22,6 +22,9 @@ print("=" * 60)
 # 1. MOOTORI TOITE JA ANDURITE JUHTIMISFUNKTSIOONID
 # ========================================================
 
+#Mulle meeldib see mõte
+
+
 def set_motor_power(state):
     """
     12V DC mootori polaarsuse juhtimine läbi H-silla (nt L298N või relee).
