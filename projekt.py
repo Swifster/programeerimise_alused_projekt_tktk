@@ -85,7 +85,7 @@ def display_user_options ():
 
 close_girp = "1"
 open_grip = "2"
-check_diagnostiks = "3"
+check_diagnostics = "3"
 exit = "4"
 
 
