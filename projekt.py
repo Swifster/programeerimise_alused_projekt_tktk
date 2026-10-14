@@ -19,7 +19,7 @@ motor_is_running_back_message = "Motor is running backwards "
 motor_is_stopped_message =  "Motor is stopped "
 motor_speed_message = "speed: "
 
-command_compleeted_message = "Command completed "
+command_completed_message = "Command completed "
 
 
 # Motor commands
@@ -98,13 +98,13 @@ while True:
         run_motor(True, motor_forwards, motor_speed)
         simulate_pressure(max_pressure_for_griper, pressure_on)
         run_motor(True, motor_stop, 0)
-        print(command_compleeted_message)
+        print(command_completed_message)
 
     elif command_from_user == open_grip:
         run_motor(True, motor_backward, motor_speed)
         simulate_pressure(max_pressure_for_griper, pressure_off)
         run_motor(True, motor_stop, 0)
-        print(command_compleeted_message)
+        print(command_completed_message)
 
 
 
