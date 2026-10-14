@@ -1,0 +1,111 @@
+import time
+
+# Arduino pin maping
+
+
+forward_direction = "D8"
+back_direction = "D9"
+endswitch = "D2"
+pressure_switch = "A0"
+
+
+# LN298 Motor driver pins for simulation
+pwm_input1 = "forward"
+pwm_input2 = "reverse"
+
+# Messages 
+motor_is_running_forward_messaage = "Motor is not runing forward "
+motor_is_running_back_message = "Motor is not runing backwards "
+motor_is_stopped_message =  "Motor is not stopped "
+motor_speed_message = "speed"
+
+command_compleeted_message = "Command completed "
+
+
+# Motor commands
+motor_run = "motor_run"
+motor_stop = "motor_stop"
+motor_forwards = "forward"
+motor_backward = "back"
+motor_speed = 30
+
+max_pressure_for_griper = 50
+delay_for_pressure = 0.2
+pressure_on = True
+pressure_off = False
+
+def run_motor(motor_enabled, motor_direction, motor_speed):
+
+    if motor_enabled:
+        if motor_direction == motor_forwards:
+            print(motor_is_running_forward_messaage)
+            print(motor_is_stopped_message + motor_speed)
+        elif motor_direction == motor_backward:
+            print(motor_is_running_back_message)
+            print(motor_speed_message + motor_speed)
+        elif motor_direction == motor_stop:
+            motor_speed = 0
+            print(motor_is_stopped_message)
+            print(motor_speed_message + motor_speed)
+
+
+
+
+def simulate_pressure(max_pressure, pressure_on) -> int:
+    pressure = 0
+   
+
+    if pressure_on:
+        while pressure <= max_pressure:
+            pressure += 1
+            time.sleep(delay_for_pressure)
+            print(pressure)
+
+    elif pressure_on != True:
+        while max_pressure > pressure:
+            max_pressure -=1
+            time.sleep(delay_for_pressure)
+            print(max_pressure)
+
+    
+    return pressure
+     
+
+
+
+def display_user_options ():
+    print("--------------------------------------------------")
+    print(" HAARDESEADME JUHTIMISMENÜÜ:")
+    print(" 1. Haara detail kuni määratud surve saavutamiseni")
+    print(" 2. Ava haarats (kuni lõpulülitini)")
+    print(" 3. Kontrolli andurite diagnostikaolekut")
+    print(" 4. Välju programmist")
+    print("--------------------------------------------------")
+        
+
+
+while True:
+
+
+
+    display_user_options()
+    command_from_user = input("Sisesta valik 1...4 ")
+
+    if command_from_user == "1":
+        run_motor(True, forward_direction, motor_speed)
+        simulate_pressure(max_pressure_for_griper, pressure_on)
+        print(command_compleeted_message)
+
+    elif command_from_user == "2":
+        run_motor(True, back_direction, motor_speed)
+        simulate_pressure(max_pressure_for_griper, pressure_off)
+        print(command_compleeted_message)
+
+
+
+
+
+        
+    
+
+
