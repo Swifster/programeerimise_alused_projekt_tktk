@@ -82,7 +82,11 @@ def display_user_options ():
     print(" 3. Kontrolli andurite diagnostikaolekut")
     print(" 4. Välju programmist")
     print("--------------------------------------------------")
-        
+
+close_girp = "1"
+open_grip = "2"
+check_diagnostiks = "3"
+exit = "4"
 
 
 while True:
@@ -90,13 +94,13 @@ while True:
     display_user_options()
     command_from_user = input("Sisesta valik 1...4 ")
 
-    if command_from_user == "1":
+    if command_from_user == close_girp:
         run_motor(True, motor_forwards, motor_speed)
         simulate_pressure(max_pressure_for_griper, pressure_on)
         run_motor(True, motor_stop, 0)
         print(command_compleeted_message)
 
-    elif command_from_user == "2":
+    elif command_from_user == open_grip:
         run_motor(True, motor_backward, motor_speed)
         simulate_pressure(max_pressure_for_griper, pressure_off)
         run_motor(True, motor_stop, 0)
