@@ -3,15 +3,15 @@ import time
 # Arduino pin maping
 
 
-forward_direction = "D8"
-back_direction = "D9"
-endswitch = "D2"
-pressure_switch = "A0"
+forward_direction_pin = "D8"
+back_direction_pin = "D9"
+endswitch_pin = "D2"
+pressure_switch_pin = "A0"
 
 
 # LN298 Motor driver pins for simulation
-pwm_input1 = "forward"
-pwm_input2 = "reverse"
+pwm_input1_pin = "forward"
+pwm_input2_pin = "reverse"
 
 # Messages 
 motor_is_running_forward_messaage = "Motor is running forward "
