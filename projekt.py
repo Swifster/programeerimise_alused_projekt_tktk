@@ -2,11 +2,10 @@ import time
 
 # Arduino pin maping
 
-
 forward_direction_pin = "D8"
 back_direction_pin = "D9"
 endswitch_pin = "D2"
-pressure_switch_pin = "A0"
+pressure_sensor_pin = "A0"
 
 
 # LN298 Motor driver pins for simulation
@@ -105,6 +104,7 @@ while True:
         simulate_pressure(max_pressure_for_griper, pressure_off)
         run_motor(True, motor_stop, 0)
         print(command_completed_message)
+
 
 
 
