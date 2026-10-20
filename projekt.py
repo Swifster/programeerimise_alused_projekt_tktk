@@ -20,6 +20,8 @@ motor_speed_message = "speed: "
 
 command_completed_message = "Command completed "
 
+diag_entered_diagnostiks = "Diagnostik options: "
+
 
 # Motor commands
 motor_run = "motor_run"
@@ -33,7 +35,26 @@ delay_for_pressure = 0.2
 pressure_on = True
 pressure_off = False
 
-def run_motor(motor_enabled, motor_direction, motor_speed):
+def pwm_out(pwm_pin:int, frequency:int, duty_cycle:int):
+    after_dot = 2
+    pinnumber = pwm_pin
+    print("Signal out")
+    # f = 1/T 3=6. sagedus
+    # T = 1/f  periood
+    period = 1/frequency
+    on_time = round((period * (duty_cycle / 255)), after_dot)
+    off_time = round((period - on_time),after_dot)
+    times = 0
+
+    while times < frequency:
+        times += 1
+        print("ON time= " + str(on_time) + " Off time= "+ str(off_time))
+
+
+
+    
+
+def run_motor(motor_enabled: bool, motor_direction: str, motor_speed: int):
 
     if motor_enabled:
         if motor_direction == motor_forwards:
@@ -50,7 +71,7 @@ def run_motor(motor_enabled, motor_direction, motor_speed):
 
 
 
-def simulate_pressure(max_pressure, pressure_on) -> int:
+def simulate_pressure(max_pressure: int, pressure_on: bool) -> int:  # :int :bool näitavad funktsiooni kutsujale mis tüüpi andmeid funktsioon vastu võtab -> näitab kutsujale mida tagasi saab
 
     pressure = 0
 
@@ -90,6 +111,8 @@ exit = "4"
 
 while True:
 
+  
+
     display_user_options()
     command_from_user = input("Sisesta valik 1...4 ")
 
@@ -104,6 +127,16 @@ while True:
         simulate_pressure(max_pressure_for_griper, pressure_off)
         run_motor(True, motor_stop, 0)
         print(command_completed_message)
+
+    elif command_from_user == check_diagnostics:
+        print(diag_entered_diagnostiks)
+        input_freq = int(input("Sisesta PWM sagedus: "))
+        input_duty = int(input("Sisesta täitetegur: "))
+
+        pwm_out(1, input_freq, input_duty)
+
+        
+
 
 
 
