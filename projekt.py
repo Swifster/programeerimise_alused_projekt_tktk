@@ -1,5 +1,11 @@
 import time
 
+
+# ==================================================================
+# 1. SÜSTEEMI PARAMEETRID
+# ==================================================================
+
+
 # Arduino pin maping
 
 forward_direction_pin = "D8"
@@ -51,7 +57,9 @@ def pwm_out(pwm_pin:int, frequency:int, duty_cycle:int):
         print("ON time= " + str(on_time) + " Off time= "+ str(off_time))
 
 
-
+# ===================================================================
+# 2. SÜSTEEMI JUHTIMISFUNKTSIOONID 
+# ===================================================================
     
 
 def run_motor(motor_enabled: bool, motor_direction: str, motor_speed: int):
@@ -89,8 +97,11 @@ def simulate_pressure(max_pressure: int, pressure_on: bool) -> int:  # :int :boo
 
     
     return pressure
-     
 
+
+# ===================================================================
+# 3. SÜSTEEMI JUHTIMINE
+# ===================================================================
 
 
 def display_user_options ():
@@ -108,18 +119,16 @@ open_grip = "2"
 check_diagnostics = "3"
 exit = "4"
 
-
 while True:
-
-  
 
     display_user_options()
     command_from_user = input("Sisesta valik 1...4 ")
 
     if command_from_user == close_girp:
-        run_motor(True, motor_forwards, motor_speed)
+        raw_val = input(f"Sisestage sihtsurve (10-100): ")
+        sisestatud_surve = int(raw_val)
+        run_motor(sisestatud_surve, motor_forwards, motor_speed)
         simulate_pressure(max_pressure_for_griper, pressure_on)
-        run_motor(True, motor_stop, 0)
         print(command_completed_message)
 
     elif command_from_user == open_grip:
@@ -134,9 +143,10 @@ while True:
         input_duty = int(input("Sisesta täitetegur: "))
 
         pwm_out(1, input_freq, input_duty)
-
-        
-
+    
+    elif command_from_user == exit:
+        print("Süsteem välja lülitatud. Programm on lõpetatud.")
+        break
 
 
 
