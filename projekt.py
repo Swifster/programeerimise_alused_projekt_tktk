@@ -84,7 +84,7 @@ def simulate_pressure(max_pressure: int, pressure_on: bool) -> int:  # :int :boo
     pressure = 0
 
     if pressure_on:
-        while pressure <= max_pressure:
+        while pressure < max_pressure:
             pressure += 1
             time.sleep(delay_for_pressure)
             print(pressure)
@@ -127,8 +127,10 @@ while True:
     if command_from_user == close_girp:
         raw_val = input(f"Sisestage sihtsurve (10-100): ")
         sisestatud_surve = int(raw_val)
-        run_motor(sisestatud_surve, motor_forwards, motor_speed)
-        simulate_pressure(max_pressure_for_griper, pressure_on)
+
+        run_motor(True, motor_forwards, motor_speed)
+        
+        simulate_pressure(sisestatud_surve, pressure_on)
         print(command_completed_message)
 
     elif command_from_user == open_grip:
