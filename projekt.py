@@ -125,7 +125,7 @@ while True:
     command_from_user = input("Sisesta valik 1...4 ")
 
     if command_from_user == close_girp:
-        raw_val = input(f"Sisestage sihtsurve (10-100): ")
+        raw_val = input("Sisestage sihtsurve (10-100): ")
         sisestatud_surve = int(raw_val)
 
         run_motor(True, motor_forwards, motor_speed)
