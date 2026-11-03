@@ -24,10 +24,8 @@ motor_is_running_forward_messaage = "Motor is running forward "
 motor_is_running_back_message = "Motor is running backwards "
 motor_is_stopped_message =  "Motor is stopped "
 motor_speed_message = "speed: "
-
 command_completed_message = "Command completed "
 diag_entered_diagnostiks = "Diagnostik options: "
-
 error_1 = "Kontrolli soovitud survet"
 error_2 = "Haarats suletud proovi avada."
 
