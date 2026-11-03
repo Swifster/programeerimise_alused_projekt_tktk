@@ -151,12 +151,12 @@ while True:
 
         pwm_out(1, input_freq, input_duty)
     
+    elif grip_closed:
+        print("Haarats suletud proovi avada.")
+
     elif command_from_user == exit:
         print("Süsteem välja lülitatud. Programm on lõpetatud.")
         sys.exit()
-        
-    elif grip_closed:
-        print("Haarats suletud proovi avada.")
 
 
 
