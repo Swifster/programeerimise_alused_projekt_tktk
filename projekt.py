@@ -1,4 +1,5 @@
 import time
+import sys
 
 
 # ==================================================================
@@ -37,9 +38,11 @@ motor_backward = "back"
 motor_speed = 30
 
 max_pressure_for_griper = 50
-delay_for_pressure = 0.2
+delay_for_pressure = 0.3
 pressure_on = True
 pressure_off = False
+
+grip_closed = False
 
 def pwm_out(pwm_pin:int, frequency:int, duty_cycle:int):
     after_dot = 2
@@ -118,24 +121,25 @@ close_girp = "1"
 open_grip = "2"
 check_diagnostics = "3"
 exit = "4"
+pressure_saved = 0
 
 while True:
 
     display_user_options()
     command_from_user = input("Sisesta valik 1...4 ")
 
-    if command_from_user == close_girp:
-        raw_val = input("Sisestage sihtsurve (10-100): ")
-        sisestatud_surve = int(raw_val)
-
+    if command_from_user == close_girp and grip_closed == False:
+        input_pressure = int(input("Sisestage sihtsurve (10-100): "))
+        pressure_saved = input_pressure
         run_motor(True, motor_forwards, motor_speed)
         
-        simulate_pressure(sisestatud_surve, pressure_on)
+        simulate_pressure(input_pressure, pressure_on)
         print(command_completed_message)
+        grip_closed = True
 
-    elif command_from_user == open_grip:
+    elif command_from_user == open_grip and grip_closed == True:
         run_motor(True, motor_backward, motor_speed)
-        simulate_pressure(max_pressure_for_griper, pressure_off)
+        simulate_pressure(pressure_saved + 1, pressure_off)
         run_motor(True, motor_stop, 0)
         print(command_completed_message)
 
@@ -148,7 +152,7 @@ while True:
     
     elif command_from_user == exit:
         print("Süsteem välja lülitatud. Programm on lõpetatud.")
-        break
+        sys.exit()
 
 
 
