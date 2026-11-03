@@ -85,6 +85,8 @@ def run_motor(motor_enabled: bool, motor_direction: str, motor_speed: int):
             print(motor_is_stopped_message)
             print(motor_speed_message + str(motor_speed))
 
+# TODO motor softstart?  
+
 
 
 
