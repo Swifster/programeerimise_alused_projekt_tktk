@@ -28,6 +28,9 @@ motor_speed_message = "speed: "
 command_completed_message = "Command completed "
 diag_entered_diagnostiks = "Diagnostik options: "
 
+error_1 = "Kontrolli soovitud survet"
+error_2 = "Haarats suletud proovi avada."
+
 
 # Motor commands
 motor_run = "motor_run"
@@ -139,7 +142,7 @@ while True:
             print(command_completed_message)
             grip_closed = True
         else:
-            print("Kontrolli soovitud survet")
+            print(error_1.upper())
 
     elif command_from_user == open_grip and grip_closed == True:
         run_motor(True, motor_backward, motor_speed)
@@ -156,7 +159,7 @@ while True:
         pwm_out(1, input_freq, input_duty)
     
     elif grip_closed:
-        print("Haarats suletud proovi avada.")
+        print(error_2.upper())
 
     elif command_from_user == exit:
         print("Süsteem välja lülitatud. Programm on lõpetatud.")
