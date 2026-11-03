@@ -131,18 +131,22 @@ while True:
 
     if command_from_user == close_girp and grip_closed == False:
         input_pressure = int(input("Sisestage sihtsurve (10-100): "))
-        pressure_memory = input_pressure
-        run_motor(True, motor_forwards, motor_speed)
-        
-        simulate_pressure(input_pressure, pressure_on)
-        print(command_completed_message)
-        grip_closed = True
+
+        if input_pressure >= 10 and input_pressure <= 100:
+            pressure_memory = input_pressure
+            run_motor(True, motor_forwards, motor_speed)
+            simulate_pressure(input_pressure, pressure_on)
+            print(command_completed_message)
+            grip_closed = True
+        else:
+            print("Kontrolli soovitud survet")
 
     elif command_from_user == open_grip and grip_closed == True:
         run_motor(True, motor_backward, motor_speed)
         simulate_pressure(pressure_memory + 1, pressure_off)
         run_motor(True, motor_stop, 0)
         print(command_completed_message)
+        grip_closed = False
 
     elif command_from_user == check_diagnostics:
         print(diag_entered_diagnostiks)
