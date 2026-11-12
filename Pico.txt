@@ -1,0 +1,20 @@
+panen lingid:
+
+https://www.berrybase.de/seeed-grove-shield-fuer-raspberry-pi-pico-v1.0
+
+Pico shield
+https://www.berrybase.de/seeed-grove-shield-fuer-raspberry-pi-pico-v1.0
+
+
+https://www.berrybase.de/seeed-grove-shield-fuer-raspberry-pi-pico-v1.0
+
+https://www.berrybase.de/raspberry-pi-pico-wh-rp2040-wlan-mikrocontroller-board-mit-headern
+
+Debugger
+https://www.berrybase.de/raspberry-pi-debug-probe
+
+
+Raspbery docs
+
+https://www.raspberrypi.com/documentation/microcontrollers/
+
