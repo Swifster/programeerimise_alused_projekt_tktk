@@ -38,7 +38,7 @@ motor_backward = "back"
 motor_speed = 30
 
 max_pressure_for_griper = 50
-delay_for_pressure = 0.3
+delay_for_pressure = 0.01
 pressure_on = True
 pressure_off = False
 grip_closed = False
@@ -59,11 +59,8 @@ def pwm_out(pwm_pin:int, frequency:int, duty_cycle:int):
     period = 1/frequency
     on_time = round((period * (duty_cycle / 255)), after_dot)
     off_time = round((period - on_time),after_dot)
-    times = 0
 
-    while times < frequency:
-        times += 1
-        print("ON time= " + str(on_time) + " Off time= "+ str(off_time))
+    print("ON time= " + str(on_time) + " Off time= "+ str(off_time))
 
 
 # ===================================================================
